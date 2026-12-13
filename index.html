@@ -712,29 +712,70 @@
 </section>
 
 <section id="conversation" class="py-16 bg-white border-t border-slate-200">
-    <div class="container mx-auto px-4 max-w-4xl">
+    <div class="container mx-auto px-4 max-w-5xl">
         <div class="text-center mb-8">
-            <span class="text-orange-500 font-black tracking-widest text-xs uppercase">JAPANESE</span>
+            <span class="text-orange-500 font-black tracking-widest text-xs uppercase">JAPANESE · INTERMEDIATE</span>
             <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mt-2">현장에서 꺼내는 일본어</h2>
-            <p class="text-slate-500 text-sm mt-2">카드를 누르면 상대에게 보여줄 화면이 열려.</p>
+            <p class="text-slate-500 text-sm mt-2">기본 + 중급 표현입니다. 카드를 누르면 상대에게 보여줄 화면이 열립니다.</p>
         </div>
-        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
-            <button type="button" onclick="showPhrase('🙏','감사합니다','아리가토 고자이마스','ありがとうございます')" class="bg-orange-50 border border-orange-100 rounded-2xl p-4 text-left hover:bg-orange-100"><p class="font-bold text-sm">감사합니다</p><p class="text-xs text-slate-500 mt-1">아리가토 고자이마스</p></button>
-            <button type="button" onclick="showPhrase('🙇','실례합니다','스미마센','すみません')" class="bg-orange-50 border border-orange-100 rounded-2xl p-4 text-left hover:bg-orange-100"><p class="font-bold text-sm">실례합니다</p><p class="text-xs text-slate-500 mt-1">스미마센</p></button>
-            <button type="button" onclick="showPhrase('🚻','화장실이 어디예요?','도이레와 도코데스카','トイレはどこですか')" class="bg-orange-50 border border-orange-100 rounded-2xl p-4 text-left hover:bg-orange-100"><p class="font-bold text-sm">화장실이 어디예요?</p><p class="text-xs text-slate-500 mt-1">도이레와 도코데스카</p></button>
-            <button type="button" onclick="showPhrase('👉','이걸로 주세요','고레오 쿠다사이','これをください')" class="bg-orange-50 border border-orange-100 rounded-2xl p-4 text-left hover:bg-orange-100"><p class="font-bold text-sm">이걸로 주세요</p><p class="text-xs text-slate-500 mt-1">고레오 쿠다사이</p></button>
-            <button type="button" onclick="showPhrase('😋','맛있어요','오이시이데스','おいしいです')" class="bg-orange-50 border border-orange-100 rounded-2xl p-4 text-left hover:bg-orange-100"><p class="font-bold text-sm">맛있어요</p><p class="text-xs text-slate-500 mt-1">오이시이데스</p></button>
-            <button type="button" onclick="showPhrase('🧾','계산해 주세요','오카이케이 오네가이시마스','お会計お願いします')" class="bg-orange-50 border border-orange-100 rounded-2xl p-4 text-left hover:bg-orange-100"><p class="font-bold text-sm">계산해 주세요</p><p class="text-xs text-slate-500 mt-1">오카이케이 오네가이시마스</p></button>
-            <button type="button" onclick="showPhrase('📷','사진 찍어도 될까요?','샤신오 톳테모 이이데스카','写真を撮ってもいいですか')" class="bg-orange-50 border border-orange-100 rounded-2xl p-4 text-left hover:bg-orange-100"><p class="font-bold text-sm">사진 찍어도 될까요?</p><p class="text-xs text-slate-500 mt-1">샤신오 톳테모 이이데스카</p></button>
-            <button type="button" onclick="showPhrase('🆘','도와주세요','타스케테 쿠다사이','助けてください')" class="bg-orange-50 border border-orange-100 rounded-2xl p-4 text-left hover:bg-orange-100"><p class="font-bold text-sm">도와주세요</p><p class="text-xs text-slate-500 mt-1">타스케테 쿠다사이</p></button>
-            <button type="button" onclick="showPhrase('🗣️','영어 되세요?','에이고와 데키마스카','英語はできますか')" class="bg-orange-50 border border-orange-100 rounded-2xl p-4 text-left hover:bg-orange-100"><p class="font-bold text-sm">영어 되세요?</p><p class="text-xs text-slate-500 mt-1">에이고와 데키마스카</p></button>
+        <div class="mb-8">
+            <h3 class="text-sm font-extrabold text-slate-500 mb-3 flex items-center gap-2"><span class="bg-slate-100 text-slate-600 text-[10px] px-2 py-0.5 rounded-full">BASIC</span> 기본 예의</h3>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                <button type="button" onclick="showPhrase('🙏','감사합니다','아리가토 고자이마스','ありがとうございます')" class="bg-orange-50 border border-orange-100 rounded-2xl p-4 text-left hover:bg-orange-100"><p class="font-bold text-sm">감사합니다</p><p class="text-xs text-slate-500 mt-1">아리가토 고자이마스</p></button>
+                <button type="button" onclick="showPhrase('🙇','실례합니다 / 잠시만요','스미마센','すみません')" class="bg-orange-50 border border-orange-100 rounded-2xl p-4 text-left hover:bg-orange-100"><p class="font-bold text-sm">실례합니다</p><p class="text-xs text-slate-500 mt-1">스미마센</p></button>
+                <button type="button" onclick="showPhrase('🙇','죄송합니다','모오시와케 고자이마셍','申し訳ございません')" class="bg-orange-50 border border-orange-100 rounded-2xl p-4 text-left hover:bg-orange-100"><p class="font-bold text-sm">죄송합니다 <span class="text-[10px] text-orange-600 font-extrabold">중급</span></p><p class="text-xs text-slate-500 mt-1">모오시와케 고자이마셍</p></button>
+            </div>
+        </div>
+        <div class="mb-8">
+            <h3 class="text-sm font-extrabold text-slate-500 mb-3 flex items-center gap-2"><span class="bg-sky-100 text-sky-700 text-[10px] px-2 py-0.5 rounded-full">MOVE</span> 이동 · 교통</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                <button type="button" onclick="showPhrase('🚋','이 노면전차는 나가사키역 앞까지 가나요?','코노 덴샤와 나가사키에키마에 마데 이키마스카','この電車は長崎駅前まで行きますか')" class="bg-sky-50 border border-sky-100 rounded-2xl p-4 text-left hover:bg-sky-100"><p class="font-bold text-sm leading-snug">이 전차는 나가사키역 앞까지 가나요? <span class="text-[10px] text-sky-700 font-extrabold">중급</span></p><p class="text-xs text-slate-500 mt-1">코노 덴샤와 나가사키에키마에 마데 이키마스카</p></button>
+                <button type="button" onclick="showPhrase('🗺️','평화공원까지 어떻게 가면 될까요?','헤이와코엔 마데 도오 이케바 이이데스카','平和公園までどう行けばいいですか')" class="bg-sky-50 border border-sky-100 rounded-2xl p-4 text-left hover:bg-sky-100"><p class="font-bold text-sm leading-snug">평화공원까지 어떻게 가면 될까요? <span class="text-[10px] text-sky-700 font-extrabold">중급</span></p><p class="text-xs text-slate-500 mt-1">헤이와코엔 마데 도오 이케바 이이데스카</p></button>
+                <button type="button" onclick="showPhrase('🚏','다음 정류장에서 내릴게요','츠기노 테이류우죠오데 오리마스','次の停留所で降ります')" class="bg-sky-50 border border-sky-100 rounded-2xl p-4 text-left hover:bg-sky-100"><p class="font-bold text-sm leading-snug">다음 정류장에서 내릴게요 <span class="text-[10px] text-sky-700 font-extrabold">중급</span></p><p class="text-xs text-slate-500 mt-1">츠기노 테이류우죠오데 오리마스</p></button>
+                <button type="button" onclick="showPhrase('🚶','걸어서 몇 분 정도 걸리나요?','아루이테 난푼 구라이 카카리마스카','歩いて何分ぐらいかかりますか')" class="bg-sky-50 border border-sky-100 rounded-2xl p-4 text-left hover:bg-sky-100"><p class="font-bold text-sm leading-snug">걸어서 몇 분 걸리나요? <span class="text-[10px] text-sky-700 font-extrabold">중급</span></p><p class="text-xs text-slate-500 mt-1">아루이테 난푼 구라이 카카리마스카</p></button>
+                <button type="button" onclick="showPhrase('🚢','군함도 배 타는 곳은 어디인가요?','군칸지마노 후네노 노리바와 도코데스카','軍艦島の船の乗り場はどこですか')" class="bg-sky-50 border border-sky-100 rounded-2xl p-4 text-left hover:bg-sky-100"><p class="font-bold text-sm leading-snug">군함도 배 타는 곳은 어디인가요? <span class="text-[10px] text-sky-700 font-extrabold">중급</span></p><p class="text-xs text-slate-500 mt-1">군칸지마노 후네노 노리바와 도코데스카</p></button>
+                <button type="button" onclick="showPhrase('✈️','출국 심사장은 어느 쪽인가요?','슈쯔코쿠신사자와 도치라데스카','出国審査場はどちらですか')" class="bg-sky-50 border border-sky-100 rounded-2xl p-4 text-left hover:bg-sky-100"><p class="font-bold text-sm leading-snug">출국 심사장은 어느 쪽인가요? <span class="text-[10px] text-sky-700 font-extrabold">중급</span></p><p class="text-xs text-slate-500 mt-1">슈쯔코쿠신사자와 도치라데스카</p></button>
+            </div>
+        </div>
+        <div class="mb-8">
+            <h3 class="text-sm font-extrabold text-slate-500 mb-3 flex items-center gap-2"><span class="bg-rose-100 text-rose-700 text-[10px] px-2 py-0.5 rounded-full">MUSEUM</span> 박물관 · 탐방</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                <button type="button" onclick="showPhrase('🇰🇷','한국에서 온 역사 캠프 학생입니다','칸코쿠카라 키타 레키시 캠프노 세이토데스','韓国から来た歴史キャンプの生徒です')" class="bg-rose-50 border border-rose-100 rounded-2xl p-4 text-left hover:bg-rose-100"><p class="font-bold text-sm leading-snug">한국에서 온 역사 캠프 학생입니다 <span class="text-[10px] text-rose-700 font-extrabold">중급</span></p><p class="text-xs text-slate-500 mt-1">칸코쿠카라 키타 레키시 캠프노 세이토데스</p></button>
+                <button type="button" onclick="showPhrase('📷','여기서 사진 촬영이 가능한가요?','코코데 샤신오 톳테모 요로시이데스카','ここで写真を撮ってもよろしいですか')" class="bg-rose-50 border border-rose-100 rounded-2xl p-4 text-left hover:bg-rose-100"><p class="font-bold text-sm leading-snug">여기서 사진 촬영이 가능한가요? <span class="text-[10px] text-rose-700 font-extrabold">중급</span></p><p class="text-xs text-slate-500 mt-1">코코데 샤신오 톳테모 요로시이데스카</p></button>
+                <button type="button" onclick="showPhrase('📝','설명을 조금 더 자세히 듣고 싶습니다','셋스메에오 모오 스코시 쿠와시쿠 키키타이데스','説明をもう少し詳しく聞きたいです')" class="bg-rose-50 border border-rose-100 rounded-2xl p-4 text-left hover:bg-rose-100"><p class="font-bold text-sm leading-snug">설명을 더 자세히 듣고 싶습니다 <span class="text-[10px] text-rose-700 font-extrabold">중급</span></p><p class="text-xs text-slate-500 mt-1">셋스메에오 모오 스코시 쿠와시쿠 키키타이데스</p></button>
+                <button type="button" onclick="showPhrase('🕊️','여기는 원자폭탄이 떨어진 자리인가요?','코코와 겐시바쿠단가 오토사레타 바쇼데스카','ここは原子爆弾が落とされた場所ですか')" class="bg-rose-50 border border-rose-100 rounded-2xl p-4 text-left hover:bg-rose-100"><p class="font-bold text-sm leading-snug">여기는 원폭이 떨어진 자리인가요? <span class="text-[10px] text-rose-700 font-extrabold">중급</span></p><p class="text-xs text-slate-500 mt-1">코코와 겐시바쿠단가 오토사레타 바쇼데스카</p></button>
+                <button type="button" onclick="showPhrase('🎧','오디오 가이드는 어디에 있나요?','오디오 가이도와 도코니 아리마스카','オーディオガイドはどこにありますか')" class="bg-rose-50 border border-rose-100 rounded-2xl p-4 text-left hover:bg-rose-100"><p class="font-bold text-sm leading-snug">오디오 가이드는 어디에 있나요? <span class="text-[10px] text-rose-700 font-extrabold">중급</span></p><p class="text-xs text-slate-500 mt-1">오디오 가이도와 도코니 아리마스카</p></button>
+                <button type="button" onclick="showPhrase('🔇','조용히 관람하겠습니다','시즈카니 칸란시마스','静かに観覧します')" class="bg-rose-50 border border-rose-100 rounded-2xl p-4 text-left hover:bg-rose-100"><p class="font-bold text-sm leading-snug">조용히 관람하겠습니다 <span class="text-[10px] text-rose-700 font-extrabold">중급</span></p><p class="text-xs text-slate-500 mt-1">시즈카니 칸란시마스</p></button>
+            </div>
+        </div>
+        <div class="mb-8">
+            <h3 class="text-sm font-extrabold text-slate-500 mb-3 flex items-center gap-2"><span class="bg-amber-100 text-amber-800 text-[10px] px-2 py-0.5 rounded-full">MEAL</span> 식사 · 쇼핑</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                <button type="button" onclick="showPhrase('👉','이걸로 주세요','고레오 쿠다사이','これをください')" class="bg-amber-50 border border-amber-100 rounded-2xl p-4 text-left hover:bg-amber-100"><p class="font-bold text-sm">이걸로 주세요</p><p class="text-xs text-slate-500 mt-1">고레오 쿠다사이</p></button>
+                <button type="button" onclick="showPhrase('🧾','계산해 주세요','오카이케이 오네가이시마스','お会計お願いします')" class="bg-amber-50 border border-amber-100 rounded-2xl p-4 text-left hover:bg-amber-100"><p class="font-bold text-sm">계산해 주세요</p><p class="text-xs text-slate-500 mt-1">오카이케이 오네가이시마스</p></button>
+                <button type="button" onclick="showPhrase('🌶️','너무 맵지 않게 해 주세요','아마리 카라쿠나이 요오니 시테 쿠다사이','あまり辛くないようにしてください')" class="bg-amber-50 border border-amber-100 rounded-2xl p-4 text-left hover:bg-amber-100"><p class="font-bold text-sm leading-snug">너무 맵지 않게 해 주세요 <span class="text-[10px] text-amber-800 font-extrabold">중급</span></p><p class="text-xs text-slate-500 mt-1">아마리 카라쿠나이 요오니 시테 쿠다사이</p></button>
+                <button type="button" onclick="showPhrase('🥗','추천 메뉴가 있으신가요?','오스스메노 메뉴와 아리마스카','おすすめのメニューはありますか')" class="bg-amber-50 border border-amber-100 rounded-2xl p-4 text-left hover:bg-amber-100"><p class="font-bold text-sm leading-snug">추천 메뉴가 있으신가요? <span class="text-[10px] text-amber-800 font-extrabold">중급</span></p><p class="text-xs text-slate-500 mt-1">오스스메노 메뉴와 아리마스카</p></button>
+                <button type="button" onclick="showPhrase('🥡','포장해 주시겠어요?','모치카에리 데키마스카','持ち帰りできますか')" class="bg-amber-50 border border-amber-100 rounded-2xl p-4 text-left hover:bg-amber-100"><p class="font-bold text-sm leading-snug">포장해 주시겠어요? <span class="text-[10px] text-amber-800 font-extrabold">중급</span></p><p class="text-xs text-slate-500 mt-1">모치카에리 데키마스카</p></button>
+                <button type="button" onclick="showPhrase('💳','카드로 계산해도 될까요?','카아도데 하라тте모 이이데스카','カードで払ってもいいですか')" class="bg-amber-50 border border-amber-100 rounded-2xl p-4 text-left hover:bg-amber-100"><p class="font-bold text-sm leading-snug">카드로 계산해도 될까요? <span class="text-[10px] text-amber-800 font-extrabold">중급</span></p><p class="text-xs text-slate-500 mt-1">카아도데 하라тте모 이이데스카</p></button>
+            </div>
+        </div>
+        <div class="mb-2">
+            <h3 class="text-sm font-extrabold text-slate-500 mb-3 flex items-center gap-2"><span class="bg-violet-100 text-violet-700 text-[10px] px-2 py-0.5 rounded-full">TALK</span> 의사소통 · 도움</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                <button type="button" onclick="showPhrase('🐢','천천히 말씀해 주시겠어요?','유쿠리 하나시테 이타다케마스카','ゆっくり話していただけますか')" class="bg-violet-50 border border-violet-100 rounded-2xl p-4 text-left hover:bg-violet-100"><p class="font-bold text-sm leading-snug">천천히 말씀해 주시겠어요? <span class="text-[10px] text-violet-700 font-extrabold">중급</span></p><p class="text-xs text-slate-500 mt-1">유쿠리 하나시테 이타다케마스카</p></button>
+                <button type="button" onclick="showPhrase('🔁','다시 한 번 말씀해 주시겠어요?','모오 이치도 잇테 이타다케마스카','もう一度言っていただけますか')" class="bg-violet-50 border border-violet-100 rounded-2xl p-4 text-left hover:bg-violet-100"><p class="font-bold text-sm leading-snug">다시 한 번 말씀해 주시겠어요? <span class="text-[10px] text-violet-700 font-extrabold">중급</span></p><p class="text-xs text-slate-500 mt-1">모오 이치도 잇테 이타다케마스카</p></button>
+                <button type="button" onclick="showPhrase('🗣️','일본어가 아직 서툴러서요','니홍고가 마다 헤타데스카라','日本語がまだ下手ですから')" class="bg-violet-50 border border-violet-100 rounded-2xl p-4 text-left hover:bg-violet-100"><p class="font-bold text-sm leading-snug">일본어가 아직 서툴러서요 <span class="text-[10px] text-violet-700 font-extrabold">중급</span></p><p class="text-xs text-slate-500 mt-1">니홍고가 마다 헤타데스카라</p></button>
+                <button type="button" onclick="showPhrase('🆘','길을 잃었습니다. 도와주시겠어요?','미치니 마요이마시다. 타스케테 이타다케마스카','道に迷いました。助けていただけますか')" class="bg-violet-50 border border-violet-100 rounded-2xl p-4 text-left hover:bg-violet-100"><p class="font-bold text-sm leading-snug">길을 잃었습니다. 도와주시겠어요? <span class="text-[10px] text-violet-700 font-extrabold">중급</span></p><p class="text-xs text-slate-500 mt-1">미치니 마요이마시다. 타스케테 이타다케마스카</p></button>
+                <button type="button" onclick="showPhrase('🏨','호텔 뉴 나가사키로 가고 싶습니다','호테루 뉴우 나가사키니 이키타이데스','ホテルニュー長崎に行きたいです')" class="bg-violet-50 border border-violet-100 rounded-2xl p-4 text-left hover:bg-violet-100"><p class="font-bold text-sm leading-snug">호텔 뉴 나가사키로 가고 싶습니다 <span class="text-[10px] text-violet-700 font-extrabold">중급</span></p><p class="text-xs text-slate-500 mt-1">호테루 뉴우 나가사키니 이키타이데스</p></button>
+                <button type="button" onclick="showPhrase('🚻','화장실이 어디인가요?','도이레와 도코데스카','トイレはどこですか')" class="bg-violet-50 border border-violet-100 rounded-2xl p-4 text-left hover:bg-violet-100"><p class="font-bold text-sm">화장실이 어디인가요?</p><p class="text-xs text-slate-500 mt-1">도이레와 도코데스카</p></button>
+            </div>
         </div>
         <div id="phrase-modal" class="fixed inset-0 z-[60] bg-black/80 hidden flex items-center justify-center p-4 transition-opacity" onclick="closePhrase()">
             <div class="bg-white w-full max-w-sm rounded-3xl p-6 text-center shadow-2xl relative" onclick="event.stopPropagation()">
                 <button type="button" onclick="closePhrase()" class="absolute top-4 right-4 text-slate-400 text-xl" aria-label="닫기"><i class="fa-solid fa-xmark"></i></button>
                 <div id="modal-emoji" class="text-6xl mb-4 mt-4">💬</div>
                 <div class="bg-orange-50 text-orange-600 text-xs font-bold px-3 py-1 rounded-full inline-block mb-4 border border-orange-200">현지인에게 이 화면을 보여주세요</div>
-                <div id="modal-local" class="text-3xl font-bold text-slate-800 mb-6 font-[Nanum_Myeongjo]"></div>
+                <div id="modal-local" class="text-2xl sm:text-3xl font-bold text-slate-800 mb-6 font-[Nanum_Myeongjo] leading-snug"></div>
                 <div class="bg-slate-100 rounded-xl p-3 border border-slate-200">
                     <div id="modal-korean" class="text-sm font-bold text-slate-700 mb-1"></div>
                     <div id="modal-pronounce" class="text-xs text-slate-500"></div>
@@ -743,7 +784,6 @@
         </div>
     </div>
 </section>
-
 <section id="check" class="py-16 bg-slate-50 border-t border-slate-100">
     <div class="container mx-auto px-4">
         <div class="text-center mb-8">
