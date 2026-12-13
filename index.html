@@ -78,63 +78,65 @@
         .schedule-thumb { width: 100%; max-width: 14rem; aspect-ratio: 4/3; object-fit: cover; border-radius: .75rem; border: 1px solid #e2e8f0; box-shadow: 0 4px 12px rgba(15,23,42,.08); }
         @media screen { #print-area { display: none !important; } }
         @media print {
-            @page { size: A4 portrait; margin: 10mm 10mm; }
+            @page { size: A4 portrait; margin: 12mm 10mm; }
             * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-            html, body { background: #fff !important; color: #1e293b !important; }
+            html, body { background: #fff !important; color: #1e293b !important; font-family: 'Noto Sans KR', sans-serif !important; }
             header, footer, .print\:hidden, .no-print, #event-day-bar, #toast, #guidebook-lock-modal, #tm-inquiry-modal, #spot-detail-modal { display: none !important; }
             main, body { padding: 0 !important; margin: 0 !important; }
             #print-area { display: block !important; width: 100%; box-sizing: border-box; }
-            .print-page { display: flex; flex-direction: column; width: 100%; min-height: 277mm; box-sizing: border-box; }
+            .print-page { display: flex; flex-direction: column; width: 100%; min-height: 273mm; box-sizing: border-box; }
             .print-page-break { page-break-after: always; break-after: page; }
-            .std-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #004098; padding-bottom: 8px; margin-bottom: 10px; }
-            .std-header img { height: 36px; object-fit: contain; }
-            .std-doc-info { text-align: right; font-size: 11.5px; color: #475569; font-weight: 600; }
-            .std-title { text-align: center; margin-bottom: 8px; }
-            .std-title h1 { font-size: 18px; font-weight: 700; color: #0f172a; margin: 0; letter-spacing: -0.4px; line-height: 1.35; }
-            .std-overview { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; background: #f8fafc !important; border: 1px solid #94a3b8 !important; border-radius: 6px; padding: 8px 14px; margin-bottom: 8px; font-size: 12px; }
-            .std-overview div { display: flex; gap: 8px; }
+            .std-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #004098; padding-bottom: 12px; margin-bottom: 18px; }
+            .std-header img { height: 40px; object-fit: contain; }
+            .std-doc-info { text-align: right; font-size: 12.5px; color: #475569; font-weight: 500; }
+            .std-title { text-align: center; margin-bottom: 14px; }
+            .std-title h1 { font-size: 22px; font-weight: 700; color: #0f172a; margin: 0; letter-spacing: -0.5px; line-height: 1.35; }
+            .std-overview { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; background: #f8fafc !important; border: 1px solid #94a3b8 !important; border-radius: 6px; padding: 11px 18px; margin-bottom: 14px; font-size: 13px; }
+            .std-overview div { display: flex; gap: 8px; align-items: baseline; }
             .std-overview .label { font-weight: 700; color: #004098; }
-            .std-table { width: 100%; flex: 1 1 auto; border-collapse: collapse; font-size: 11.5px; table-layout: fixed; border: 2px solid #1e293b !important; margin-bottom: 8px; }
-            .std-table th { border: 1px solid #1e293b !important; background: #f8fafc !important; font-weight: 700; text-align: center; padding: 6px 5px !important; color: #1e293b; font-size: 12px; }
-            .std-table td { border: 1px solid #1e293b !important; padding: 7px 8px !important; vertical-align: top; word-break: keep-all; line-height: 1.42; }
+            .std-table { width: 100%; flex: 1 1 auto; border-collapse: collapse; font-size: 12.5px; table-layout: fixed; border: 2px solid #1e293b !important; margin-bottom: 12px; }
+            .std-table th { border: 1px solid #1e293b !important; background: #f8fafc !important; font-weight: 700; text-align: center; padding: 10px 8px !important; color: #1e293b; font-size: 13.5px; }
+            .std-table td { border: 1px solid #1e293b !important; padding: 11px 12px !important; vertical-align: top; word-break: keep-all; line-height: 1.5; }
             .std-table tbody tr { page-break-inside: avoid; break-inside: avoid; }
-            .col-date { width: 16%; text-align: center; font-weight: 700; background: #f8fafc !important; vertical-align: middle; }
-            .col-date .date-sub { display: block; font-size: 11px; color: #475569; font-weight: 600; margin-top: 3px; }
-            .col-date .date-city { display: block; margin-top: 6px; font-size: 11.5px; font-weight: 700; color: #004098; line-height: 1.4; }
-            .col-desc { width: 66%; }
-            .col-meal { width: 18%; text-align: center; vertical-align: middle; }
+            .col-date { width: 14%; text-align: center; font-weight: 700; background: #f8fafc !important; vertical-align: middle; }
+            .col-date .date-sub { display: block; font-size: 12px; color: #475569; font-weight: 600; margin-top: 4px; }
+            .col-desc { width: 70%; }
+            .col-meal { width: 16%; text-align: center; vertical-align: middle; }
             .day-divider td { border-top: 2px solid #1e293b !important; }
-            .time-flow { margin-bottom: 3px; font-weight: 500; }
-            .time-tag { display: inline-block; color: #004098; font-weight: 700; margin-right: 4px; }
+            .time-flow { margin-bottom: 6px; font-weight: 500; }
+            .time-tag { display: inline-block; color: #004098; font-weight: 700; margin-right: 5px; }
             .highlight { font-weight: 700; color: #0f172a; }
-            .desc-list { list-style: none; margin: 3px 0 0 !important; padding-left: 4px; }
-            .desc-list li { position: relative; padding-left: 12px; margin-bottom: 3px !important; line-height: 1.4; }
-            .desc-list li::before { content: '■'; font-size: 8px; position: absolute; left: 0; top: 3px; color: #004098; }
-            .desc-note { display: block; font-size: 10.5px; color: #475569; font-weight: 500; line-height: 1.35; margin-top: 1px; }
-            .hotel-divider { border: 0; border-top: 1px dashed #94a3b8; margin: 6px 0 5px 0; }
-            .hotel-info { font-size: 11.5px; color: #0f172a; }
-            .meal-wrapper { display: flex; flex-direction: column; gap: 6px; justify-content: center; height: 100%; text-align: left; padding-left: 2px; }
-            .meal-simple { display: flex; align-items: flex-start; font-size: 11.5px; color: #1e293b; line-height: 1.35; }
-            .meal-simple strong { color: #004098; margin-right: 4px; width: 20px; flex-shrink: 0; }
-            .remarks { font-size: 11px; color: #64748b; text-align: right; font-weight: 500; margin: 0 0 6px; }
-            .footer-box { margin-top: auto; padding-top: 10px; display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; border-top: 1px solid #e2e8f0; }
-            .brand-link { font-size: 11.5px; color: #6c757d; text-decoration: none; }
-            .manager-info { text-align: right; border-left: 3px solid #004098; padding-left: 12px; }
-            .manager-info .names { color: #0f172a; font-weight: 700; font-size: 12.5px; }
-            .print-section-title { font-size: 14px; font-weight: 800; color: #004098; margin: 0 0 8px; border-left: 4px solid #004098; padding-left: 8px; }
-            .print-check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 12px; margin: 2px 0 10px; }
-            .print-check-item { display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 1.35; border: 1px solid #94a3b8; border-radius: 6px; padding: 8px 12px; background: #fff !important; word-break: keep-all; }
+            .desc-list { list-style: none; margin: 6px 0 !important; padding-left: 5px; }
+            .desc-list li { position: relative; padding-left: 14px; margin-bottom: 5px !important; line-height: 1.55; }
+            .desc-list li::before { content: '■'; font-size: 8px; position: absolute; left: 0; top: 5px; color: #004098; }
+            .desc-note { display: block; font-size: 11.5px; color: #475569; font-weight: 500; line-height: 1.4; margin-top: 2px; }
+            .hotel-divider { border: 0; border-top: 1px dashed #94a3b8; margin: 12px 0 8px 0; }
+            .hotel-info { font-size: 13px; color: #0f172a; }
+            .hotel-info i { color: #004098; margin-right: 6px; }
+            .meal-wrapper { display: flex; flex-direction: column; gap: 10px; justify-content: center; height: 100%; text-align: left; padding-left: 4px; }
+            .meal-simple { display: flex; align-items: flex-start; font-size: 13px; color: #1e293b; line-height: 1.4; }
+            .meal-simple strong { color: #004098; margin-right: 4px; width: 22px; flex-shrink: 0; }
+            .meal-menu { display: flex; flex-direction: column; }
+            .meal-sub { font-size: 12px; margin-top: 2px; color: #475569; }
+            .remarks { font-size: 12px; color: #64748b; text-align: right; font-weight: 500; margin: 0 0 14px; line-height: 1.55; }
+            .footer-box { margin-top: auto; padding-top: 16px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; border-top: 1px solid #e2e8f0; }
+            .brand-link { font-size: 12px; color: #6c757d; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+            .manager-info { text-align: right; border-left: 3px solid #004098; padding-left: 14px; }
+            .manager-info .names { color: #0f172a; font-weight: 700; font-size: 13.5px; }
+            .print-section-title { font-size: 14.5px; font-weight: 800; color: #004098; margin: 0 0 10px; border-left: 4px solid #004098; padding-left: 8px; }
+            .print-check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; margin: 2px 0 14px; }
+            .print-check-item { display: flex; align-items: center; gap: 8px; font-size: 12.5px; line-height: 1.4; border: 1px solid #94a3b8; border-radius: 6px; padding: 9px 12px; background: #fff !important; word-break: keep-all; }
             .print-check-box { width: 14px; height: 14px; border: 1.5px solid #004098; border-radius: 3px; flex-shrink: 0; }
-            .print-seat-box { border: 1px solid #1e293b; border-radius: 8px; padding: 9px 12px; margin-bottom: 10px; background: #f8fafc !important; page-break-inside: avoid; }
-            .print-seat-box h3 { font-size: 12.5px; font-weight: 800; color: #004098; margin: 0 0 5px; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; }
+            .print-seat-box { border: 1px solid #1e293b; border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; background: #f8fafc !important; page-break-inside: avoid; }
+            .print-seat-box h3 { font-size: 13.5px; font-weight: 800; color: #004098; margin: 0 0 8px; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px; }
             .print-seat-box ul { list-style: none; margin: 0; padding: 0; }
-            .print-seat-box li { position: relative; padding-left: 11px; font-size: 11px; line-height: 1.42; color: #1e293b; margin-bottom: 3px; word-break: keep-all; }
-            .print-seat-box li::before { content: '■'; font-size: 7px; position: absolute; left: 0; top: 4px; color: #004098; }
-            .print-qr-panel { display: flex; gap: 14px; align-items: center; border: 2px solid #004098; border-radius: 10px; padding: 12px 16px; background: #f8fafc !important; margin-top: auto; }
+            .print-seat-box li { position: relative; padding-left: 13px; font-size: 12px; line-height: 1.5; color: #1e293b; margin-bottom: 5px; word-break: keep-all; }
+            .print-seat-box li::before { content: '■'; font-size: 7px; position: absolute; left: 0; top: 5px; color: #004098; }
+            .print-qr-panel { display: flex; gap: 16px; align-items: center; border: 2px solid #004098; border-radius: 10px; padding: 14px 16px; background: #f8fafc !important; margin-top: auto; }
             .print-qr-panel img { width: 108px; height: 108px; flex-shrink: 0; border: 1px solid #e2e8f0; background: #fff; }
             .print-qr-panel h3 { font-size: 15px; font-weight: bold; color: #004098; margin: 0 0 4px; word-break: keep-all; }
-            .print-qr-panel p { font-size: 12px; line-height: 1.45; color: #334155; margin: 0 0 4px; word-break: keep-all; }
-            .print-qr-url { font-size: 11.5px; font-weight: bold; color: #0f172a; word-break: break-all; }
+            .print-qr-panel p { font-size: 12.5px; line-height: 1.5; color: #334155; margin: 0 0 4px; word-break: keep-all; }
+            .print-qr-url { font-size: 12px; font-weight: bold; color: #0f172a; word-break: break-all; }
         }
     </style>
 </head>
@@ -761,12 +763,11 @@
 
 <section id="closing" class="py-16 bg-white border-t border-slate-100">
     <div class="container mx-auto px-4 text-center [word-break:keep-all]">
-        <h2 class="text-2xl sm:text-3xl font-bold mb-6">인서에게, 아빠가</h2>
+        <h2 class="text-2xl sm:text-3xl font-bold mb-6">인서 전용 가이드북</h2>
         <div class="max-w-3xl mx-auto bg-slate-50 p-6 sm:p-8 rounded-2xl border border-slate-100 text-left sm:text-center">
-            <h3 class="text-lg sm:text-xl font-bold text-cyan-800 mb-4 leading-snug">종일 일정표를 잃어버리지 않게, 이건 인서만을 위한 가이드북이야.</h3>
-            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">이 역사 캠프는 투어메이커가 진행하는 행사가 아니야. 다만 종이 일정표는 종일 일정에서 쉽게 없어지니까, 아빠가 큰딸 인서만 볼 수 있게 휴대폰용으로 정리해 두었어.</p>
-            <p class="text-slate-600 text-sm sm:text-base leading-relaxed mt-4">다자이후의 오래전 교류와 나가사키의 20세기를 같은 나흘에 담았어. 성찰일지는 잘 쓴 글보다, 그날 마음에 남은 장면 하나가 더 중요해.</p>
-            <p class="mt-6 font-bold text-base sm:text-lg text-slate-800">안전하고, 궁금한 건 솔직하게 보고 와. 아빠가 여기서 기다릴게.</p>
+            <h3 class="text-lg sm:text-xl font-bold text-cyan-800 mb-4 leading-snug">종일 종이 일정표 분실을 줄이려고 만든 인서 전용 스마트 가이드북입니다.</h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">일정·동선·탐방지·성찰 질문을 휴대폰에서 바로 확인할 수 있습니다. 다자이후의 고대 교류와 나가사키의 20세기를 같은 나흘에 담았습니다.</p>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed mt-4">성찰일지는 잘 쓴 글보다, 그날 마음에 남은 장면 하나가 더 중요합니다. 현지에서는 인솔 안내를 따라 주세요.</p>
         </div>
     </div>
 </section>
@@ -897,66 +898,117 @@
             <div class="logo"><img src="assets/images/tourmaker-logo.png" alt="투어메이커"></div>
             <div class="std-doc-info">문서번호: TM-261221-INSEO · 1/2</div>
         </div>
-        <div class="std-title"><h1>[인서] 동북아 역사문화 교류 · 후쿠오카·나가사키 3박 4일</h1></div>
+        <div class="std-title">
+            <h1>[인서] 동북아 역사문화 교류 · 후쿠오카·나가사키 3박 4일</h1>
+        </div>
         <div class="std-overview">
-            <div><span class="label">기간</span> 2026. 12. 21 (월) ~ 12. 24 (목)</div>
-            <div><span class="label">항공</span> 대한항공 KE791 / KE792</div>
+            <div><span class="label">행사기간</span> 2026. 12. 21 (월) ~ 12. 24 (목)</div>
+            <div><span class="label">이용항공</span> 대한항공 KE791 / KE792</div>
             <div><span class="label">숙박</span> 호텔 뉴 나가사키 3박</div>
         </div>
         <table class="std-table">
-            <thead><tr><th class="col-date">일자</th><th class="col-desc">일정</th><th class="col-meal">식사</th></tr></thead>
+            <thead>
+                <tr>
+                    <th class="col-date">일자</th>
+                    <th class="col-desc">상세 탐방 일정 및 동선</th>
+                    <th class="col-meal">식사</th>
+                </tr>
+            </thead>
             <tbody>
                 <tr class="day-divider">
-                    <td class="col-date"><strong>제1일</strong><span class="date-sub">12/21 (월)</span><span class="date-city">인천 · 후쿠오카 · 나가사키</span></td>
+                    <td class="col-date"><strong>1일차</strong><span class="date-sub">12/21 (월)</span></td>
                     <td class="col-desc">
-                        <div class="time-flow"><span class="time-tag">05:00</span> 동해·원주 / 춘천 권역 → <span class="time-tag">07:30</span> 인천공항 T2</div>
-                        <div class="time-flow"><span class="time-tag">10:50</span> KE791 인천 → <span class="time-tag">12:30</span> 후쿠오카</div>
+                        <div class="time-flow"><span class="time-tag">05:00~07:30</span> 동해·원주 / 춘천 권역 전용버스 → 인천공항 T2 집합</div>
+                        <div class="time-flow"><span class="time-tag">10:50</span> 인천 국제공항 출발 (KE791)</div>
+                        <div class="time-flow"><span class="time-tag">12:30</span> 후쿠오카 공항 도착 · 입국심사 · 수하물</div>
                         <ul class="desc-list">
-                            <li><span class="highlight">규슈국립박물관 · 다자이후</span></li>
-                            <li>나가사키 이동, 18:30 호텔 체크인, 성찰일지</li>
+                            <li>[전용버스] 공항에서 다자이후로 이동</li>
+                            <li>고대 한반도와 일본 열도의 교류를 다루는 <span class="highlight">규슈국립박물관 · 다자이후</span></li>
+                            <li>[전용버스] 후쿠오카 → 나가사키 이동 후 <span class="highlight">호텔 뉴 나가사키</span> 체크인 (18:30~19:00)</li>
+                            <li>저녁 스키야키 정식 · <span class="highlight">20:00 조별 성찰일지</span></li>
                         </ul>
-                        <hr class="hotel-divider"><div class="hotel-info"><strong>HOTEL : 호텔 뉴 나가사키 · +81-95-826-8000</strong></div>
+                        <hr class="hotel-divider">
+                        <div class="hotel-info"><i class="fa-solid fa-bed"></i> <strong>호텔명 : 호텔 뉴 나가사키</strong> · +81-95-826-8000</div>
                     </td>
-                    <td class="col-meal"><div class="meal-wrapper"><div class="meal-simple"><strong>중:</strong> 이동</div><div class="meal-simple"><strong>석:</strong> 스키야키</div></div></td>
+                    <td class="col-meal">
+                        <div class="meal-wrapper">
+                            <div class="meal-simple"><strong>조:</strong><div class="meal-menu">개별</div></div>
+                            <div class="meal-simple"><strong>중:</strong><div class="meal-menu">기내식<span class="meal-sub">(이동)</span></div></div>
+                            <div class="meal-simple"><strong>석:</strong><div class="meal-menu">스키야키<span class="meal-sub">정식</span></div></div>
+                        </div>
+                    </td>
                 </tr>
                 <tr class="day-divider">
-                    <td class="col-date"><strong>제2일</strong><span class="date-sub">12/22 (화)</span><span class="date-city">나가사키</span></td>
+                    <td class="col-date"><strong>2일차</strong><span class="date-sub">12/22 (화)</span></td>
                     <td class="col-desc">
+                        <div class="time-flow"><span class="time-tag">09:00</span> 호텔 조식 후 도보 이동</div>
                         <ul class="desc-list">
-                            <li><span class="highlight">니시자카 26성인 · 인권평화자료관</span></li>
-                            <li>노면전차 → 원폭 중심 · 원폭자료관 · 추도평화기념관 · 평화공원 위령비</li>
-                            <li>나가사키역 자유시간, 데지마 멧세 조별 나눔</li>
+                            <li>신앙의 순교지 <span class="highlight">니시자카 26성인 기념관</span>과 이웃 <span class="highlight">나가사키 인권평화자료관</span></li>
+                            <li>[노면전차] 원폭 낙하 중심 방면으로 이동</li>
+                            <li><span class="highlight">원폭 중심비 · 원폭자료관 · 국립 추도평화기념관 · 평화공원</span> · 위령비 헌화</li>
+                            <li>나가사키역 주변 저녁 자유시간 후 <span class="highlight">데지마 멧세 조별 중간발표 · 성찰</span> (19:00~21:00)</li>
                         </ul>
-                        <hr class="hotel-divider"><div class="hotel-info"><strong>HOTEL : 호텔 뉴 나가사키</strong></div>
+                        <hr class="hotel-divider">
+                        <div class="hotel-info"><i class="fa-solid fa-bed"></i> <strong>호텔명 : 호텔 뉴 나가사키</strong></div>
                     </td>
-                    <td class="col-meal"><div class="meal-wrapper"><div class="meal-simple"><strong>조:</strong> 호텔</div><div class="meal-simple"><strong>중:</strong> 마파두부·우동</div><div class="meal-simple"><strong>석:</strong> 자유식</div></div></td>
+                    <td class="col-meal">
+                        <div class="meal-wrapper">
+                            <div class="meal-simple"><strong>조:</strong><div class="meal-menu">호텔식</div></div>
+                            <div class="meal-simple"><strong>중:</strong><div class="meal-menu">마파두부<span class="meal-sub">·접시우동</span></div></div>
+                            <div class="meal-simple"><strong>석:</strong><div class="meal-menu">자유식</div></div>
+                        </div>
+                    </td>
                 </tr>
                 <tr class="day-divider">
-                    <td class="col-date"><strong>제3일</strong><span class="date-sub">12/23 (수)</span><span class="date-city">나가사키 · 군함도</span></td>
+                    <td class="col-date"><strong>3일차</strong><span class="date-sub">12/23 (수)</span></td>
                     <td class="col-desc">
+                        <div class="time-flow"><span class="time-tag">09:00</span> 호텔 조식 후 오전 전용버스</div>
                         <ul class="desc-list">
-                            <li>우라카미 천주당 · 산노신사 도리이 · 구 시로야마 국민학교</li>
-                            <li><span class="highlight">군함도 디지털박물관 · 하시마 상륙</span><span class="desc-note">운동화·방한복. 상륙 불가 시 15:20 귀항</span></li>
-                            <li>오우라 천주당 · 글로버 가든 · 산업유산 토론</li>
+                            <li>피폭 후 재건된 <span class="highlight">우라카미 천주당</span> · 한쪽 기둥만 남은 <span class="highlight">산노신사 도리이</span> · <span class="highlight">구 시로야마 국민학교</span> 터</li>
+                            <li><span class="highlight">군함도 디지털박물관</span> 접수·관람 후 토키와 부두에서 출항</li>
+                            <li>세계유산이자 강제동원 현장 <span class="highlight">하시마(군함도) 상륙</span><span class="desc-note">운동화·방한복 필수 · 상륙 불가 시 15:20 귀항</span></li>
+                            <li>부두에서 도보로 <span class="highlight">오우라 천주당</span> · <span class="highlight">글로버 가든</span></li>
+                            <li>저녁 나가사키 짬뽕 후 <span class="highlight">산업유산의 빛과 그림자 토론</span> (20:15~21:30)</li>
                         </ul>
-                        <hr class="hotel-divider"><div class="hotel-info"><strong>HOTEL : 호텔 뉴 나가사키</strong></div>
+                        <hr class="hotel-divider">
+                        <div class="hotel-info"><i class="fa-solid fa-bed"></i> <strong>호텔명 : 호텔 뉴 나가사키</strong></div>
                     </td>
-                    <td class="col-meal"><div class="meal-wrapper"><div class="meal-simple"><strong>조:</strong> 호텔</div><div class="meal-simple"><strong>중:</strong> 돈가스 등</div><div class="meal-simple"><strong>석:</strong> 짬뽕</div></div></td>
+                    <td class="col-meal">
+                        <div class="meal-wrapper">
+                            <div class="meal-simple"><strong>조:</strong><div class="meal-menu">호텔식</div></div>
+                            <div class="meal-simple"><strong>중:</strong><div class="meal-menu">돈가스 등<span class="meal-sub">세트</span></div></div>
+                            <div class="meal-simple"><strong>석:</strong><div class="meal-menu">나가사키<span class="meal-sub">짬뽕</span></div></div>
+                        </div>
+                    </td>
                 </tr>
                 <tr class="day-divider">
-                    <td class="col-date"><strong>제4일</strong><span class="date-sub">12/24 (목)</span><span class="date-city">후쿠오카 · 인천 · 강원</span></td>
+                    <td class="col-date"><strong>4일차</strong><span class="date-sub">12/24 (목)</span></td>
                     <td class="col-desc">
-                        <div class="time-flow"><span class="time-tag">08:20</span> 호텔 → 후쿠오카공항 · 점심 자유식</div>
-                        <div class="time-flow"><span class="time-tag">13:45</span> KE792 후쿠오카 → <span class="time-tag">15:10</span> 인천</div>
-                        <ul class="desc-list"><li>강원교육청(춘천시 영서로 2854) · 동해 해산 18:30 / 19:30</li></ul>
+                        <div class="time-flow"><span class="time-tag">08:00</span> 호텔 조식 · 체크아웃 · 로비 집합</div>
+                        <div class="time-flow"><span class="time-tag">08:20</span> [전용버스] 호텔 → 후쿠오카 공항 (점심 자유식)</div>
+                        <div class="time-flow"><span class="time-tag">13:45</span> 후쿠오카 공항 출발 (KE792)</div>
+                        <div class="time-flow"><span class="time-tag">15:10</span> 인천 국제공항 T2 도착 · 입국심사 · 수하물</div>
+                        <ul class="desc-list">
+                            <li>[전용버스] 강원교육청(춘천시 영서로 2854) · 동해 권역 해산 (18:30 / 19:30)</li>
+                            <li>하차 장소는 인솔 안내를 따르며, 귀국 편명은 E-티켓의 <span class="highlight">KE792</span>를 확인</li>
+                        </ul>
                     </td>
-                    <td class="col-meal"><div class="meal-wrapper"><div class="meal-simple"><strong>조:</strong> 호텔</div><div class="meal-simple"><strong>중:</strong> 자유식</div></div></td>
+                    <td class="col-meal">
+                        <div class="meal-wrapper">
+                            <div class="meal-simple"><strong>조:</strong><div class="meal-menu">호텔식</div></div>
+                            <div class="meal-simple"><strong>중:</strong><div class="meal-menu">자유식</div></div>
+                            <div class="meal-simple"><strong>석:</strong><div class="meal-menu">기내식<span class="meal-sub">(이동)</span></div></div>
+                        </div>
+                    </td>
                 </tr>
             </tbody>
         </table>
-        <div class="remarks">현지 사정에 따라 달라질 수 있습니다. 귀국 편명은 E-티켓의 KE792를 확인해 주세요.</div>
+        <div class="remarks">
+            ※ 상기 일정은 항공기 연발착, 도로·선박 운항 및 현지 사정에 따라 다소 변경될 수 있습니다.<br>
+            ※ 공유 일정표 귀국 칸에 KE791로 적혀 있을 수 있으니, 탑승 전 E-티켓의 KE792를 확인해 주세요.
+        </div>
         <div class="footer-box">
-            <a href="http://tourmaker.kr" class="brand-link">[System Powered by TOURMAKER]</a>
+            <a href="http://tourmaker.kr" class="brand-link"><i class="fa-solid fa-link"></i> [System Powered by TOURMAKER]</a>
             <div class="manager-info"><div class="names">인서 전용 스마트 가이드북</div></div>
         </div>
     </div>
@@ -965,7 +1017,7 @@
             <div class="logo"><img src="assets/images/tourmaker-logo.png" alt="투어메이커"></div>
             <div class="std-doc-info">문서번호: TM-261221-INSEO · 2/2</div>
         </div>
-        <div class="std-title"><h1>준비물과 기내 반입</h1></div>
+        <div class="std-title"><h1>준비물 · 좌석·체크인 · 보조배터리</h1></div>
         <p class="print-section-title">출국 전 확인</p>
         <div class="print-check-grid">
             <div class="print-check-item"><span class="print-check-box"></span><span>여권 (유효기간 6개월 이상)</span></div>
@@ -995,7 +1047,7 @@
             </div>
         </div>
         <div class="footer-box">
-            <a href="http://tourmaker.kr" class="brand-link">[System Powered by TOURMAKER]</a>
+            <a href="http://tourmaker.kr" class="brand-link"><i class="fa-solid fa-link"></i> [System Powered by TOURMAKER]</a>
             <div class="manager-info"><div class="names">인서 전용 스마트 가이드북</div></div>
         </div>
     </div>
@@ -1098,7 +1150,7 @@ function setDDayLogic() {
         badge.className = 'bg-slate-500 text-white text-[10px] px-2 py-0.5 rounded-full font-bold whitespace-nowrap';
         heroDate?.classList.add('hidden');
         if (heroDynamicMsg) {
-            heroDynamicMsg.innerHTML = '나흘이 끝났어.<br>적어 둔 장면이 오래 남기를 바랄게.';
+            heroDynamicMsg.innerHTML = '나흘 일정이 끝났습니다.<br>적어 둔 장면이 오래 남기를 바랍니다.';
             heroDynamicMsg.classList.remove('text-cyan-300');
             heroDynamicMsg.classList.add('text-slate-300');
             heroDynamicMsg.classList.remove('hidden');
