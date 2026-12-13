@@ -671,19 +671,35 @@
     <div class="container mx-auto px-4 max-w-5xl">
         <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
             <div>
-                <span class="text-emerald-600 font-black tracking-widest text-xs uppercase">WEATHER</span>
-                <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mt-2">나가사키 · 후쿠오카 날씨</h2>
-                <p id="weather-updated-at" class="text-xs text-slate-500 mt-1">불러오는 중</p>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-emerald-600 font-black tracking-widest text-xs uppercase">LIVE WEATHER</span>
+                    <span class="inline-flex items-center gap-1 bg-emerald-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span> 실시간</span>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mt-2">나가사키 · 후쿠오카 실시간 날씨</h2>
+                <p id="weather-updated-at" class="text-xs text-slate-500 mt-1">Open-Meteo 실시간 기온을 불러오는 중</p>
             </div>
             <button type="button" onclick="refreshWeather()" class="inline-flex items-center gap-2 bg-white border border-slate-200 text-sm font-bold px-4 py-2 rounded-xl"><i id="weather-refresh-icon" class="fa-solid fa-rotate-right"></i> 새로고침</button>
         </div>
+        <div id="clothing-rec" class="mb-5 bg-white rounded-2xl border border-emerald-200 shadow-sm p-4 md:p-5 flex gap-3 items-start">
+            <span class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0"><i id="clothing-icon" class="fa-solid fa-shirt"></i></span>
+            <div class="min-w-0">
+                <p class="text-xs font-extrabold text-emerald-700 tracking-wide">오늘의 추천 옷차림</p>
+                <p id="clothing-desc" class="text-sm text-slate-700 leading-relaxed mt-1">실시간 기온을 확인한 뒤 옷차림을 안내합니다.</p>
+            </div>
+        </div>
         <div class="grid md:grid-cols-2 gap-4">
             <div class="bg-white rounded-2xl border border-slate-200 p-5">
-                <div class="flex justify-between items-center mb-3"><h3 class="font-bold">나가사키</h3><span id="weather-now-nagasaki" class="text-sm font-bold text-emerald-700"></span></div>
+                <div class="flex justify-between items-center mb-3 gap-2">
+                    <h3 class="font-bold flex items-center gap-2">나가사키 <span class="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-100 px-1.5 py-0.5 rounded">실시간</span></h3>
+                    <span id="weather-now-nagasaki" class="text-sm font-bold text-emerald-700"></span>
+                </div>
                 <div id="weather-nagasaki" class="grid grid-cols-5 gap-2"></div>
             </div>
             <div class="bg-white rounded-2xl border border-slate-200 p-5">
-                <div class="flex justify-between items-center mb-3"><h3 class="font-bold">후쿠오카</h3><span id="weather-now-fukuoka" class="text-sm font-bold text-emerald-700"></span></div>
+                <div class="flex justify-between items-center mb-3 gap-2">
+                    <h3 class="font-bold flex items-center gap-2">후쿠오카 <span class="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-100 px-1.5 py-0.5 rounded">실시간</span></h3>
+                    <span id="weather-now-fukuoka" class="text-sm font-bold text-emerald-700"></span>
+                </div>
                 <div id="weather-fukuoka" class="grid grid-cols-5 gap-2"></div>
             </div>
         </div>
@@ -1158,13 +1174,63 @@ function setDDayLogic() {
     }
     badge.classList.remove('hidden');
 }
+const WEATHER_ICON_MAP = {0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',48:'🌫️',51:'🌧️',53:'🌧️',55:'🌧️',61:'☔',63:'☔',65:'☔',71:'❄️',73:'❄️',75:'❄️',80:'🌦️',81:'🌦️',82:'🌧️',95:'⛈️'};
+function weatherLabel(code) {
+    if (code === 0) return '맑음';
+    if (code <= 3) return '구름';
+    if (code === 45 || code === 48) return '안개';
+    if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return '비';
+    if (code >= 71 && code <= 77) return '눈';
+    if (code >= 95) return '뇌우';
+    return '흐림';
+}
+function getClothingAdvice(temp, code, wind) {
+    const rainy = (code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95;
+    const snowy = code >= 71 && code <= 77;
+    let base = '';
+    let icon = 'fa-shirt';
+    if (temp <= 5) {
+        icon = 'fa-mitten';
+        base = `지금 나가사키 체감이 매우 춥습니다(${temp}°C). 두꺼운 패딩·코트, 목도리, 장갑, 따뜻한 이너를 챙기세요.`;
+    } else if (temp <= 10) {
+        icon = 'fa-user-tie';
+        base = `지금 나가사키 ${temp}°C로 쌀쌀합니다. 패딩이나 두꺼운 겉옷, 니트·후드, 목도리를 권장합니다.`;
+    } else if (temp <= 15) {
+        icon = 'fa-shirt';
+        base = `지금 나가사키 ${temp}°C입니다. 긴팔과 가벼운 코트·바람막이를 기본으로 하세요.`;
+    } else {
+        icon = 'fa-shirt';
+        base = `지금 나가사키 ${temp}°C로 비교적 포근합니다. 긴팔에 가벼운 겉옷 정도면 충분합니다.`;
+    }
+    const extras = [];
+    if (rainy) extras.push('비 소식이 있어 우산·방수 겉옷을 챙기세요');
+    if (snowy) extras.push('눈·진눈깨비가 올 수 있어 미끄럼 주의와 방한화를 권장합니다');
+    if (wind >= 8) extras.push('바람이 강해 군함도·해안에서는 방풍 겉옷이 필요합니다');
+    else extras.push('군함도 갑판은 체감 온도가 더 낮으니 방한복을 여분으로 챙기세요');
+    return { icon, text: `${base} ${extras.join('. ')}.` };
+}
+function updateClothingRec(ngData) {
+    const descEl = document.getElementById('clothing-desc');
+    const iconEl = document.getElementById('clothing-icon');
+    if (!descEl) return;
+    if (!ngData?.current) {
+        descEl.textContent = '실시간 기온을 아직 불러오지 못했습니다. 새로고침을 눌러 주세요.';
+        return;
+    }
+    const temp = Math.round(ngData.current.temperature_2m);
+    const code = ngData.current.weather_code;
+    const wind = Number(ngData.current.wind_speed_10m || 0);
+    const advice = getClothingAdvice(temp, code, wind);
+    descEl.textContent = advice.text;
+    if (iconEl) iconEl.className = `fa-solid ${advice.icon}`;
+}
 function renderWeatherGrid(containerId, nowId, weatherData) {
-    const weatherMap = {0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',48:'🌫️',51:'🌧️',53:'🌧️',55:'🌧️',61:'☔',63:'☔',65:'☔',71:'❄️',73:'❄️',75:'❄️',95:'⛈️'};
     const container = document.getElementById(containerId);
     const nowEl = document.getElementById(nowId);
     if (nowEl && weatherData?.current) {
-        const curIcon = weatherMap[weatherData.current.weather_code] || '🌥️';
-        nowEl.textContent = `현재 ${curIcon} ${Math.round(weatherData.current.temperature_2m)}°C`;
+        const curIcon = WEATHER_ICON_MAP[weatherData.current.weather_code] || '🌥️';
+        const label = weatherLabel(weatherData.current.weather_code);
+        nowEl.textContent = `실시간 ${curIcon} ${Math.round(weatherData.current.temperature_2m)}°C · ${label}`;
     }
     if (!container || !weatherData?.daily) {
         if (container) container.innerHTML = '<div class="text-xs text-red-500 col-span-5 text-center py-2">날씨를 불러오지 못했습니다.</div>';
@@ -1174,7 +1240,7 @@ function renderWeatherGrid(containerId, nowId, weatherData) {
     let html = '';
     for (let i = 0; i < Math.min(5, (weatherData.daily.time || []).length); i++) {
         const dateStr = weatherData.daily.time[i].substring(5).replace('-', '/');
-        const icon = weatherMap[codes[i]] || '🌥️';
+        const icon = WEATHER_ICON_MAP[codes[i]] || '🌥️';
         const tMax = Math.round(weatherData.daily.temperature_2m_max[i]);
         const tMin = Math.round(weatherData.daily.temperature_2m_min[i]);
         const todayBadge = i === 0 ? '<span class="block text-[9px] text-emerald-600 font-extrabold leading-none mb-0.5">오늘</span>' : '';
@@ -1188,22 +1254,24 @@ async function refreshWeather() {
     if (iconEl) iconEl.classList.add('fa-spin');
     try {
         const [ngRes, fkRes] = await Promise.all([
-            fetch('https://api.open-meteo.com/v1/forecast?latitude=32.7503&longitude=129.8777&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo&forecast_days=5'),
-            fetch('https://api.open-meteo.com/v1/forecast?latitude=33.5902&longitude=130.4017&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo&forecast_days=5')
+            fetch('https://api.open-meteo.com/v1/forecast?latitude=32.7503&longitude=129.8777&current=temperature_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo&forecast_days=5'),
+            fetch('https://api.open-meteo.com/v1/forecast?latitude=33.5902&longitude=130.4017&current=temperature_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo&forecast_days=5')
         ]);
         const [ngData, fkData] = await Promise.all([ngRes.json(), fkRes.json()]);
         renderWeatherGrid('weather-nagasaki', 'weather-now-nagasaki', ngData);
         renderWeatherGrid('weather-fukuoka', 'weather-now-fukuoka', fkData);
+        updateClothingRec(ngData);
         if (updatedEl) {
             const now = new Date();
-            updatedEl.textContent = `방금 업데이트 (${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} 기준)`;
+            updatedEl.textContent = `실시간 업데이트 · ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} 기준 (Open-Meteo)`;
         }
     } catch (e) {
         ['weather-nagasaki', 'weather-fukuoka'].forEach((id) => {
             const el = document.getElementById(id);
             if (el) el.innerHTML = '<div class="text-xs text-red-500 col-span-5 text-center py-2">날씨를 불러오지 못했습니다.</div>';
         });
-        if (updatedEl) updatedEl.textContent = '날씨를 불러오지 못했습니다. 새로고침을 눌러 주세요.';
+        updateClothingRec(null);
+        if (updatedEl) updatedEl.textContent = '실시간 날씨를 불러오지 못했습니다. 새로고침을 눌러 주세요.';
     } finally {
         if (iconEl) iconEl.classList.remove('fa-spin');
     }
