@@ -4,7 +4,8 @@
 
 - `hero-nagasaki.jpg` · 나가사키 노면전차(히어로) · `place-tram.jpg`와 동일 출처 · [Nagasaki Electric Tramway](https://commons.wikimedia.org/wiki/File:Nagasaki-Electric-Tramway_Type1801.jpg) · CC BY-SA 4.0
 - `og-thumb.jpg` · 공유 썸네일(군함도) · [Hashima Island](https://commons.wikimedia.org/wiki/File:From_the_sea_Hashima_Island_August_2017.C.jpg) · CC BY-SA 4.0
-- `hotel-new-nagasaki.jpg` / `hotel-new-nagasaki-room.jpg` · 호텔 전경·객실 안내용 참고 이미지 (실제 배정 객실과 다를 수 있음)
+- `hotel-new-nagasaki.jpg` · 호텔 뉴 나가사키 외관(건물 표기 HOTEL NEW NAGASAKI / ホテルニュー長崎 확인) · 여행사 시설 사진 라이브러리 안내 이미지 · 참고용
+- `hotel-new-nagasaki-room.jpg` · 호텔 뉴 나가사키 스탠다드 트윈 객실 안내 이미지 · 참고용(실제 배정 객실과 다를 수 있음)
 - `place-dazaifu.jpg` · [Haniwa Deer (Kyushu National Museum)](https://commons.wikimedia.org/wiki/File:Haniwa_Deer_(Kyushu_National_Museum).jpg) · Public domain
 - `place-nishizaka.jpg` · [Twenty-Six Martyrs Museum and Monument](https://commons.wikimedia.org/wiki/File:Twenty-Six_Martyrs_Museum_and_Monument_March_27_2022_various_17_33_48_425000.jpeg) · CC BY 4.0
 - `place-peace.jpg` · [Nagasaki Peace Park Peace Statue](https://commons.wikimedia.org/wiki/File:20190202_Nagasaki_Peace_Park_Peace_Statue-1.jpg) · CC0
