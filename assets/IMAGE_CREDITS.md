@@ -2,7 +2,7 @@
 
 장소 사진은 위키미디어 커먼즈 파일을 가이드북 크기에 맞춰 저장했습니다. 라이선스는 각 파일 페이지를 따릅니다. 투어메이커 로고는 (주)투어메이커 자산입니다.
 
-- `hero-nagasaki.jpg` · 나가사키 메가네바시(안경다리) · [Meganebashi Bridge and stepping stones on Nakashimagawa River](https://commons.wikimedia.org/wiki/File:Meganebashi_Bridge_and_stepping_stones_on_Nakashimagawa_River.JPG) · CC BY-SA 3.0 (가이드북 본문 탐방지와 중복되지 않는 히어로 전용)
+- `hero-nagasaki.jpg` · 나가사키 노면전차(히어로) · `place-tram.jpg`와 동일 출처 · [Nagasaki Electric Tramway](https://commons.wikimedia.org/wiki/File:Nagasaki-Electric-Tramway_Type1801.jpg) · CC BY-SA 4.0
 - `og-thumb.jpg` · 공유 썸네일(군함도) · [Hashima Island](https://commons.wikimedia.org/wiki/File:From_the_sea_Hashima_Island_August_2017.C.jpg) · CC BY-SA 4.0
 - `hotel-new-nagasaki.jpg` / `hotel-new-nagasaki-room.jpg` · 호텔 전경·객실 안내용 참고 이미지 (실제 배정 객실과 다를 수 있음)
 - `place-dazaifu.jpg` · [Haniwa Deer (Kyushu National Museum)](https://commons.wikimedia.org/wiki/File:Haniwa_Deer_(Kyushu_National_Museum).jpg) · Public domain
